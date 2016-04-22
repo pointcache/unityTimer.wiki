@@ -4,7 +4,7 @@ I was working on this
 ![](http://i.imgur.com/aLkBRod.jpg)
 [https://www.youtube.com/watch?v=chZxUO4wGww](https://www.youtube.com/watch?v=chZxUO4wGww)
 And realized i need some complex logic to achieve behaviors i need. So i made a class that allowed me to have that logic, like alternators and it stuck with me for a year. This is the refactoring of that class in a sense that i took all the things i lacked, and made it into extensible framework for complex timers.
-It can work as a simple, customizeable and efficient alternative (no garbage generated, very small per cost) 
+It can work as a simple, customizeable and efficient alternative (no garbage generated, very small performance cost) 
 to System.Timers , or can be extended to serve intricate and particular needs. 
 
 UnityTimer is a simple timer manager that lets you have different types of timers.
