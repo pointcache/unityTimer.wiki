@@ -5,3 +5,10 @@ UnityTimer is a simple timer manager that lets you have different types of timer
 * To make new timer type just inherit TimerBehaviorBase and implement ITimerBehavior interface
 ![](http://i.imgur.com/xAhiIcc.png)
 [Scheme](https://docs.google.com/drawings/d/1LAk6MvXW621HoyMN-dUcCXwSfAfat4AnOqgmgldeaT8/edit?usp=sharing)
+
+# Structure
+
+* [[Timer]] class - Handles pooling under the hood and implements a container for DI behaviors.
+* * [[TimerBehaviorBase]] - Base class, stores data used by most types of timers.
+
+[[TimerHelper]] - Acts as a connection between unity Update loop and timers.
