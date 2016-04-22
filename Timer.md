@@ -49,4 +49,31 @@ public static void UpdateAllTimers()
 
 ```
 
+It runs on each working Timer and calls Update
+
+```csharp
+
+void Update(float REAL_DELTA, float TIMESCALE_DELTA)
+        {
+            //first check for potential problems
+            behaviorBase.CheckErrors();
+
+            if (type == TimeDeltaType.TimeScaleDependent)
+                behavior.Update(TIMESCALE_DELTA);
+            else
+                behavior.Update(REAL_DELTA);
+
+            //Notify pool if we completed work
+            if (behaviorBase.Completed)
+            {
+                OnStopped(this);
+                return;
+            }
+        }
+
+```
+
+If [[ITimerBehavior]] notifies the system that it reached end, or if its killed using Destroy before time,
+system will reset it and throw into the pool.
+
 
