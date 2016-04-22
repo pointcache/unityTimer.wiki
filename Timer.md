@@ -7,6 +7,7 @@ Timer.Countdown(1f, x=> Debug.Log("Start countdown");
 ```
 
 This will initiate whole system.
+
 1. TimerHelper gets created in scene, it relays Update message to static part of Timer class.
 ```csharp
 public static Timer Countdown(float exitTime, Action<Timer> callback)
@@ -24,4 +25,28 @@ public static Timer Countdown(float exitTime, Action<Timer> callback)
             return timer;
         }
 ```
+2. While timer was created we registered it in our pool.
+
+3. Pool update loop is static and is called from TimerHelper
+
+```csharp
+
+public static void UpdateAllTimers()
+        {
+            int c = workingTimers.Count;
+            //update all timers
+            for (int i = 0; i < c; i++)
+            {
+                workingTimers[i].Update(Time.unscaledDeltaTime, Time.deltaTime);
+            }
+            c = toRemove.Count;
+            for (int i = 0; i < c; i++)
+            {
+                workingTimers.Remove(toRemove[i]);
+            }
+            toRemove.Clear();
+        }
+
+```
+
 
