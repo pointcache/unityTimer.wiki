@@ -9,6 +9,6 @@ UnityTimer is a simple timer manager that lets you have different types of timer
 # Structure
 
 * [[Timer]] class - Handles pooling under the hood and implements a container for DI behaviors.
-* * [[TimerBehaviorBase]] - Base class, stores data used by most types of timers.
+   * [[TimerBehaviorBase]] - Base class, stores data used by most types of timers.
 
 [[TimerHelper]] - Acts as a connection between unity Update loop and timers.
